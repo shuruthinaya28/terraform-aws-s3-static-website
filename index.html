@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shuruthinaya | Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white">
+
+  <!-- Animated Background -->
+  <canvas id="bg"></canvas>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full bg-black/60 backdrop-blur border-b border-white/10 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="font-bold tracking-wide">SHURUTHINAYA</h1>
+      <ul class="flex gap-6 text-sm text-gray-300">
+        <li><a href="#about" class="hover:text-white">About</a></li>
+        <li><a href="#skills" class="hover:text-white">Skills</a></li>
+        <li><a href="#projects" class="hover:text-white">Projects</a></li>
+        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center justify-center text-center px-6">
+    <div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">
+        Aspiring Cloud & AI Engineer
+      </h2>
+      <p class="text-gray-400 max-w-xl mx-auto">
+        Building scalable, cloud-native and data-driven solutions using Python, AWS and modern web technologies.
+      </p>
+      <a href="#projects" class="inline-block mt-8 px-6 py-3 border border-white hover:bg-white hover:text-black transition">
+        View My Work
+      </a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-5xl mx-auto px-6 py-20">
+    <h3 class="text-3xl font-semibold mb-6">About Me</h3>
+    <p class="text-gray-400 leading-relaxed">
+      I am an Artificial Intelligence and Data Science student with a strong interest in
+      cloud computing and machine learning. I enjoy working with real-world data,
+      deploying applications using AWS, and designing clean, minimal user interfaces.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="bg-white/5 py-20">
+    <div class="max-w-5xl mx-auto px-6">
+      <h3 class="text-3xl font-semibold mb-10">Skills</h3>
+      <div class="grid md:grid-cols-3 gap-6 text-gray-300">
+        <div class="border border-white/10 p-6 hover:bg-white/5 transition">Python · Java (Basics)</div>
+        <div class="border border-white/10 p-6 hover:bg-white/5 transition">AWS · Linux · Git</div>
+        <div class="border border-white/10 p-6 hover:bg-white/5 transition">ML · Data Analysis · NLP</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="max-w-5xl mx-auto px-6 py-20">
+    <h3 class="text-3xl font-semibold mb-10">Projects</h3>
+
+    <div class="space-y-8">
+      <div class="border border-white/10 p-6 hover:bg-white/5 transition">
+        <h4 class="text-xl font-semibold">Hand2Heart</h4>
+        <p class="text-gray-400 mt-2">
+          A donation and service bridge platform connecting orphanages and donors with real-time coordination.
+        </p>
+      </div>
+
+      <div class="border border-white/10 p-6 hover:bg-white/5 transition">
+        <h4 class="text-xl font-semibold">Research Paper Keyword Extractor</h4>
+        <p class="text-gray-400 mt-2">
+          NLP-based system to extract meaningful keywords from academic research papers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-white/5 py-20 text-center">
+    <h3 class="text-3xl font-semibold mb-6">Contact</h3>
+    <p class="text-gray-400">shuruthinaya@gmail.com</p>
+    <div class="flex justify-center gap-6 mt-4 text-gray-400">
+      <a href="#" class="hover:text-white">LinkedIn</a>
+      <a href="#" class="hover:text-white">GitHub</a>
+    </div>
+  </section>
+
+  <!-- JavaScript for Animated Background -->
+  <script>
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let particles = [];
+
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5,
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>
